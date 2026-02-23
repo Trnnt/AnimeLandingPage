@@ -17,11 +17,25 @@
     height: 100%;
 }
 
-.intro-img {
+.intro-artwork {
+    position: absolute;
+    inset: 0;
+    background-image: url('https://images.alphacoders.com/114/1146740.jpg');
+    background-size: cover;
+    background-position: center;
+    opacity: 0.4;
+    z-index: 1;
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+    filter: contrast(1.1) brightness(0.7);
+}
+
+.intro-video {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    opacity: 0.8;
+    opacity: 0.6;
+    filter: saturate(1.2) brightness(0.8);
 }
 
 .clouds-overlay {

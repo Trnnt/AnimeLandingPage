@@ -34,12 +34,12 @@ const CTA = () => {
                         Watch the ascent of the Jura Tempest Federation.
                     </p>
                     <a
-                        href="https://www.crunchyroll.com/series/GYZJPR346/that-time-i-got-reincarnated-as-a-slime"
+                        href="https://hianimes.se/"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="big-watch-btn"
+                        className="big-watch-btn hianime-btn"
                     >
-                        WATCH ON CRUNCHYROLL
+                        <span>h!</span>anime
                     </a>
                 </motion.div>
             </div>

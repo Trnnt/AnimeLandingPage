@@ -17,12 +17,12 @@ const Footer = () => {
                     <div className="footer-links">
                         <div className="link-group">
                             <h4>Project</h4>
-                            <p className="credit-text">Created by <span>Swaroop Kumar</span></p>
+                            <p className="credit-text">Created by <span>Nishant kumar</span></p>
                             <div className="social-icons">
                                 <a href="#"><Twitter size={20} /></a>
                                 <a href="#"><Youtube size={20} /></a>
                                 <a href="#"><Instagram size={20} /></a>
-                                <a href="#"><Github size={20} /></a>
+                                <a href="https://github.com/Trnnt" target="_blank" rel="noopener noreferrer"><Github size={20} /></a>
                             </div>
                         </div>
                     </div>

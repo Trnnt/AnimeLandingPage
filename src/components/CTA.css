@@ -46,20 +46,36 @@
     display: inline-block;
     background: white;
     color: black;
-    padding: 1.5rem 4rem;
+    padding: 1.2rem 3.5rem;
     font-family: var(--font-heading);
-    font-size: 1.5rem;
+    font-size: 1.8rem;
     font-weight: 700;
-    border-radius: 4px;
-    transition: all 0.3s ease;
-    box-shadow: 0 0 50px rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 0 30px rgba(255, 255, 255, 0.1);
+    text-transform: lowercase;
+}
+
+.hianime-btn {
+    background: #1c1c2b;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.hianime-btn span {
+    color: #ffafea;
+    font-weight: 900;
 }
 
 .big-watch-btn:hover {
-    transform: scale(1.05);
-    background: #f47521;
-    color: white;
-    box-shadow: 0 0 70px rgba(244, 117, 33, 0.4);
+    transform: scale(1.05) translateY(-5px);
+    background: #ffffff;
+    color: #000000;
+    box-shadow: 0 15px 40px rgba(255, 175, 234, 0.3);
+}
+
+.hianime-btn:hover span {
+    color: #ff5ec7;
 }
 
 @media (max-width: 768px) {

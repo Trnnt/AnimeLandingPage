@@ -1,0 +1,244 @@
+.raphael-system {
+    position: fixed;
+    top: 50%;
+    right: 2rem;
+    transform: translateY(-50%);
+    z-index: 2500;
+}
+
+.raphael-fab {
+    width: 60px;
+    height: 60px;
+    background: rgba(10, 10, 10, 0.8);
+    backdrop-filter: blur(10px);
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    position: relative;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.fab-inner {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    border: 1px solid rgba(0, 242, 255, 0.3);
+}
+
+.hex-border {
+    position: absolute;
+    inset: 0;
+    border: 2px solid #00f2ff;
+    border-radius: 12px;
+    opacity: 0.1;
+}
+
+.raphael-fab.active .fab-inner {
+    background: #00f2ff;
+    color: #000;
+}
+
+.raphael-fab:hover .fab-inner {
+    border-color: #00f2ff;
+    box-shadow: 0 0 15px rgba(0, 242, 255, 0.4);
+}
+
+.ping-effect {
+    position: absolute;
+    inset: 0;
+    border: 2px solid #00f2ff;
+    border-radius: 12px;
+    animation: fab-ping 2s infinite;
+}
+
+@keyframes fab-ping {
+    0% {
+        transform: scale(1);
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: scale(1.6);
+        opacity: 0;
+    }
+}
+
+.raphael-panel {
+    position: absolute;
+    right: 5rem;
+    top: -150px;
+    width: 320px;
+    background: rgba(5, 15, 25, 0.95);
+    border: 1px solid rgba(0, 242, 255, 0.2);
+    border-radius: 1rem;
+    padding: 1.5rem;
+    overflow: hidden;
+    box-shadow: 0 40px 60px rgba(0, 0, 0, 0.8);
+}
+
+.raphael-panel header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(0, 242, 255, 0.1);
+}
+
+.system-status {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    background: #00f2ff;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #00f2ff;
+}
+
+.status-text {
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    color: rgba(255, 255, 255, 0.5);
+    font-weight: bold;
+}
+
+.close-panel {
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+    opacity: 0.5;
+}
+
+.analysis-window {
+    min-height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.scanning-ui {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    width: 100%;
+}
+
+.scan-line {
+    width: 100%;
+    height: 2px;
+    background: #00f2ff;
+    box-shadow: 0 0 15px #00f2ff;
+    animation: scan-move 1.5s infinite linear;
+}
+
+@keyframes scan-move {
+    0% {
+        transform: translateY(0);
+        opacity: 0;
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(100px);
+        opacity: 0;
+    }
+}
+
+.scrolling-bytes {
+    font-family: monospace;
+    font-size: 0.6rem;
+    color: rgba(0, 242, 255, 0.2);
+    display: flex;
+    flex-direction: column;
+}
+
+.analyzing-text {
+    font-size: 0.9rem;
+    letter-spacing: 4px;
+    color: #00f2ff;
+    font-family: 'Oswald', sans-serif;
+}
+
+.lore-display {
+    width: 100%;
+}
+
+.lore-header {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    color: var(--accent-orange);
+    margin-bottom: 1rem;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.lore-display p {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 2rem;
+}
+
+.rerun-btn {
+    width: 100%;
+    padding: 0.8rem;
+    background: rgba(0, 242, 255, 0.1);
+    border: 1px solid rgba(0, 242, 255, 0.3);
+    color: #00f2ff;
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: 'Oswald', sans-serif;
+    letter-spacing: 2px;
+    transition: all 0.3s;
+}
+
+.rerun-btn:hover {
+    background: #00f2ff;
+    color: #000;
+}
+
+.footer-stats {
+    margin-top: 2rem;
+    display: flex;
+    justify-content: space-between;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(0, 242, 255, 0.1);
+}
+
+.stat label {
+    display: block;
+    font-size: 0.6rem;
+    color: rgba(255, 255, 255, 0.3);
+    margin-bottom: 4px;
+}
+
+.stat span {
+    font-size: 0.8rem;
+    font-weight: bold;
+    color: #00f2ff;
+}
+
+@media (max-width: 768px) {
+    .raphael-panel {
+        right: 0;
+        top: -300px;
+        width: 280px;
+    }
+}

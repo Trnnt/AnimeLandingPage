@@ -41,8 +41,8 @@ const Narrative = () => {
                                 opacity: [0.8, 1, 0.8],
                             }}
                             transition={{ repeat: Infinity, duration: 4 }}
-                            src="https://images3.alphacoders.com/978/978631.jpg"
-                            alt="Slime Official Art"
+                            src="https://images.alphacoders.com/114/1146740.jpg"
+                            alt="Tempest Federation Group Art"
                             className="narrative-img"
                         />
                         <div className="card-border-glow" style={{ boxShadow: 'inset 0 0 50px rgba(0, 191, 255, 0.2)' }}></div>

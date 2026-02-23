@@ -14,20 +14,23 @@ const Intro = () => {
         <motion.section className="intro" style={{ opacity }}>
             <motion.div
                 className="intro-bg"
-                initial={{ scale: 1.2, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
                 transition={{ delay: 1, duration: 2, ease: "easeOut" }}
                 style={{ scale }}
             >
                 <div className="clouds-overlay"></div>
-                <img
-                    src="/src/assets/intro-bg.png"
-                    alt="Slime World"
-                    className="intro-img"
-                    onError={(e) => {
-                        e.target.src = "https://images4.alphacoders.com/978/978625.jpg";
-                    }}
-                />
+                <div className="intro-artwork"></div>
+                <video
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    className="intro-video"
+                    poster="https://images4.alphacoders.com/978/978625.jpg"
+                >
+                    <source src="https://assets.mixkit.co/videos/preview/mixkit-particles-of-light-on-a-dark-background-2337-large.mp4" type="video/mp4" />
+                </video>
                 <div className="vignette"></div>
             </motion.div>
 

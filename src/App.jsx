@@ -8,6 +8,8 @@ import CharacterGrid from './components/CharacterGrid';
 import LoreSection from './components/LoreSection';
 import CTA from './components/CTA';
 import Footer from './components/Footer';
+import AudioController from './components/AudioController';
+import RaphaelAssistant from './components/RaphaelAssistant';
 import { motion, AnimatePresence } from 'framer-motion';
 
 function App() {
@@ -58,7 +60,7 @@ function App() {
               cy="60"
               r="54"
               fill="none"
-              stroke="#f47521"
+              stroke="#00bfff"
               strokeWidth="4"
               strokeDasharray="339.292"
               strokeDashoffset={339.292 - (339.292 * progress) / 100}
@@ -71,7 +73,7 @@ function App() {
             top: '50%',
             left: '50%',
             transform: 'translate(-50%, -50%)',
-            color: '#f47521',
+            color: '#00bfff',
             fontFamily: 'Oswald, sans-serif',
             fontSize: '1.2rem'
           }}>
@@ -103,8 +105,10 @@ function App() {
         <CharacterGrid />
         <LoreSection />
         <CTA />
+        <RaphaelAssistant />
       </main>
       <Footer />
+      <AudioController audioSrc="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" />
     </div>
   );
 }

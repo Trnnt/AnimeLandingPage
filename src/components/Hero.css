@@ -1,130 +1,209 @@
 .hero-3d-section {
-    padding: 10rem 0;
+    min-height: 120vh;
+    padding: 15rem 0;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: black;
-    perspective: 1000px;
+    background: #000;
+    perspective: 2000px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-subtitle {
+    font-family: var(--font-heading);
+    color: var(--accent-blue);
+    letter-spacing: 12px;
+    font-size: 1rem;
+    text-align: center;
+    margin-bottom: 4rem;
+    opacity: 0.8;
 }
 
 .hero-card-3d {
     position: relative;
     width: 100%;
-    max-width: 900px;
-    height: 600px;
+    max-width: 1000px;
+    height: 650px;
     margin: 0 auto;
-    border-radius: 2rem;
-    background: #1a1a1a;
-    box-shadow: 0 50px 100px rgba(0, 0, 0, 0.5);
+    border-radius: 2.5rem;
+    background: #0a0a0a;
+    box-shadow: 0 100px 150px rgba(0, 0, 0, 0.8), 0 0 50px rgba(0, 191, 255, 0.1);
     display: flex;
     align-items: center;
-    padding: 0 4rem;
-    overflow: hidden;
+    padding: 0 5rem;
+    overflow: visible;
+    /* Allow layers to pop out if needed */
 }
 
 .card-inner {
     position: relative;
-    z-index: 10;
-    width: 50%;
+    z-index: 20;
+    width: 55%;
 }
 
 .hero-badge {
-    display: inline-block;
-    padding: 0.5rem 1rem;
-    background: rgba(244, 117, 33, 0.1);
+    display: inline-flex;
+    align-items: center;
+    padding: 0.6rem 1.2rem;
+    background: rgba(244, 117, 33, 0.05);
     color: var(--accent-orange);
-    border: 1px solid var(--accent-orange);
-    border-radius: 20px;
+    border: 1px solid rgba(244, 117, 33, 0.3);
+    border-radius: 40px;
     font-family: var(--font-heading);
-    font-size: 0.8rem;
-    margin-bottom: 1.5rem;
+    font-size: 0.85rem;
+    margin-bottom: 2rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
 }
 
 .hero-title-main {
-    font-size: 4.5rem;
-    line-height: 1;
+    font-size: 5rem;
+    line-height: 0.9;
     margin-bottom: 2rem;
+    font-weight: 900;
 }
 
 .hero-p {
     color: var(--text-secondary);
-    font-size: 1.1rem;
-    line-height: 1.6;
+    font-size: 1.2rem;
+    line-height: 1.7;
     margin-bottom: 3rem;
-    max-width: 400px;
+    max-width: 450px;
+    font-weight: 300;
+}
+
+.hero-stats {
+    display: flex;
+    gap: 3rem;
+    margin-bottom: 3.5rem;
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.stat-item span {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: white;
+    font-family: var(--font-heading);
 }
 
 .watch-btn {
-    background: var(--accent-orange);
+    background: linear-gradient(135deg, var(--accent-orange) 0%, #ff8c00 100%);
     color: white;
     border: none;
-    padding: 1rem 2rem;
+    padding: 1.2rem 3rem;
     font-family: var(--font-heading);
-    font-size: 1rem;
-    border-radius: 4px;
+    font-size: 1.1rem;
+    border-radius: 12px;
     display: flex;
     align-items: center;
-    gap: 0.8rem;
+    gap: 1rem;
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    letter-spacing: 2px;
 }
 
 .watch-btn:hover {
-    background: #ff8533;
-    transform: translateY(-3px);
-    box-shadow: 0 10px 20px rgba(244, 117, 33, 0.4);
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 20px 40px rgba(244, 117, 33, 0.4);
 }
 
 .character-layer {
     position: absolute;
-    right: -5%;
-    bottom: 0;
-    width: 60%;
-    height: 110%;
+    right: -10%;
+    bottom: -5%;
+    width: 65%;
+    height: 120%;
     display: flex;
     align-items: flex-end;
-    z-index: 5;
+    z-index: 15;
+    pointer-events: none;
 }
 
 .main-char-img {
     width: 100%;
-    height: auto;
+    height: 100%;
     object-fit: contain;
-    filter: drop-shadow(0 0 40px rgba(0, 0, 0, 0.8));
+    filter: drop-shadow(0 20px 60px rgba(0, 0, 0, 1));
 }
 
 .bg-layer {
     position: absolute;
     inset: 0;
-    background: linear-gradient(135deg, #1a1a1a 0%, #000 100%);
+    background: #050505;
     z-index: 1;
+    border-radius: inherit;
+    overflow: hidden;
 }
 
-.bg-layer::before {
-    content: '';
+.bg-glow {
     position: absolute;
     top: -20%;
     right: -20%;
     width: 80%;
     height: 80%;
-    background: radial-gradient(circle, rgba(244, 117, 33, 0.1) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba(0, 191, 255, 0.15) 0%, transparent 70%);
+    filter: blur(40px);
+    z-index: 2;
+}
+
+.background-artwork {
+    position: absolute;
+    inset: 0;
+    background-image: url('https://images.alphacoders.com/114/1146740.jpg');
+    background-size: cover;
+    background-position: center;
+    opacity: 0.35;
+    z-index: 1;
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+    filter: contrast(1.1) brightness(0.8);
+}
+
+.bg-grid {
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+    background-size: 50px 50px;
+    opacity: 0.5;
+}
+
+.card-border {
+    position: absolute;
+    inset: 0;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: inherit;
+    z-index: 21;
+    pointer-events: none;
 }
 
 @media (max-width: 992px) {
     .hero-card-3d {
         flex-direction: column;
         height: auto;
-        padding: 4rem 2rem;
+        padding: 5rem 2rem;
         text-align: center;
+        max-width: 90%;
     }
 
     .card-inner {
         width: 100%;
-        margin-bottom: 2rem;
+        margin-bottom: 4rem;
     }
 
     .hero-p {
-        margin: 0 auto 2rem;
+        margin: 0 auto 3rem;
+    }
+
+    .hero-stats {
+        justify-content: center;
     }
 
     .watch-btn {
@@ -132,7 +211,8 @@
     }
 
     .character-layer {
-        position: static;
+        position: relative;
+        right: 0;
         width: 100%;
         height: 400px;
         margin-top: -2rem;
