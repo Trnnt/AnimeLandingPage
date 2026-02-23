@@ -1,0 +1,98 @@
+.intro {
+    position: relative;
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: black;
+    z-index: 10;
+}
+
+.intro-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.intro-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.8;
+}
+
+.clouds-overlay {
+    position: absolute;
+    inset: 0;
+    background: url('https://www.transparenttextures.com/patterns/cloudy-day.png');
+    opacity: 0.3;
+    animation: drift 60s linear infinite;
+}
+
+@keyframes drift {
+    from {
+        background-position: 0 0;
+    }
+
+    to {
+        background-position: 1000px 500px;
+    }
+}
+
+.vignette {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle, transparent 20%, black 100%);
+}
+
+.intro-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+}
+
+.intro-title {
+    font-family: var(--font-heading);
+    font-size: 10vw;
+    color: white;
+    margin-right: -2rem;
+    /* Compensate for last letter's spacing */
+    text-shadow: 0 0 30px rgba(0, 191, 255, 0.5), 0 0 60px rgba(255, 255, 255, 0.2);
+    font-weight: 800;
+}
+
+.reveal-text {
+    background: linear-gradient(to bottom, #fff, #b0c4de);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.scroll-hint {
+    position: absolute;
+    bottom: -40vh;
+    /* Position below title */
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.scroll-hint p {
+    font-family: var(--font-heading);
+    letter-spacing: 5px;
+    color: #f47521;
+}
+
+@media (max-width: 768px) {
+    .intro-title {
+        font-size: 15vw;
+        letter-spacing: 1rem;
+        margin-right: -1rem;
+    }
+}

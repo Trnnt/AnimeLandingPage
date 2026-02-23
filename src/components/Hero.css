@@ -1,0 +1,140 @@
+.hero-3d-section {
+    padding: 10rem 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: black;
+    perspective: 1000px;
+}
+
+.hero-card-3d {
+    position: relative;
+    width: 100%;
+    max-width: 900px;
+    height: 600px;
+    margin: 0 auto;
+    border-radius: 2rem;
+    background: #1a1a1a;
+    box-shadow: 0 50px 100px rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    padding: 0 4rem;
+    overflow: hidden;
+}
+
+.card-inner {
+    position: relative;
+    z-index: 10;
+    width: 50%;
+}
+
+.hero-badge {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    background: rgba(244, 117, 33, 0.1);
+    color: var(--accent-orange);
+    border: 1px solid var(--accent-orange);
+    border-radius: 20px;
+    font-family: var(--font-heading);
+    font-size: 0.8rem;
+    margin-bottom: 1.5rem;
+}
+
+.hero-title-main {
+    font-size: 4.5rem;
+    line-height: 1;
+    margin-bottom: 2rem;
+}
+
+.hero-p {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 3rem;
+    max-width: 400px;
+}
+
+.watch-btn {
+    background: var(--accent-orange);
+    color: white;
+    border: none;
+    padding: 1rem 2rem;
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.watch-btn:hover {
+    background: #ff8533;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(244, 117, 33, 0.4);
+}
+
+.character-layer {
+    position: absolute;
+    right: -5%;
+    bottom: 0;
+    width: 60%;
+    height: 110%;
+    display: flex;
+    align-items: flex-end;
+    z-index: 5;
+}
+
+.main-char-img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 0 40px rgba(0, 0, 0, 0.8));
+}
+
+.bg-layer {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #1a1a1a 0%, #000 100%);
+    z-index: 1;
+}
+
+.bg-layer::before {
+    content: '';
+    position: absolute;
+    top: -20%;
+    right: -20%;
+    width: 80%;
+    height: 80%;
+    background: radial-gradient(circle, rgba(244, 117, 33, 0.1) 0%, transparent 70%);
+}
+
+@media (max-width: 992px) {
+    .hero-card-3d {
+        flex-direction: column;
+        height: auto;
+        padding: 4rem 2rem;
+        text-align: center;
+    }
+
+    .card-inner {
+        width: 100%;
+        margin-bottom: 2rem;
+    }
+
+    .hero-p {
+        margin: 0 auto 2rem;
+    }
+
+    .watch-btn {
+        margin: 0 auto;
+    }
+
+    .character-layer {
+        position: static;
+        width: 100%;
+        height: 400px;
+        margin-top: -2rem;
+    }
+}
